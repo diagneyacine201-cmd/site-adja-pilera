@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: { default: 'Adja Pilera — Coaching bien-être & skin coaching à Dakar', template: '%s — Adja Pilera' },
   description: 'Coaching bien-être, skin coaching et personal branding à Dakar. Réservez et payez votre séance en ligne par carte bancaire ou Wave.',
   openGraph: { type: 'website', locale: 'fr_SN', siteName: 'Adja Pilera' },
+  robots: process.env.INDEXER_SITE === 'oui' ? undefined : { index: false, follow: false },
 }
 
 export const viewport: Viewport = { themeColor: '#2E1F2B' }

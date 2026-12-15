@@ -1,4 +1,6 @@
+import { postgresAdapter } from '@payloadcms/db-postgres'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { fr } from '@payloadcms/translations/languages/fr'
 import path from 'path'
@@ -30,6 +32,21 @@ export default buildConfig({
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
-  db: sqliteAdapter({ client: { url: process.env.DATABASE_URI || 'file:./payload.db' } }),
+  // En local : SQLite (un simple fichier). En ligne : PostgreSQL (Neon), avec migrations.
+  db: (process.env.DATABASE_URI || '').startsWith('postgres')
+    ? postgresAdapter({
+        pool: { connectionString: process.env.DATABASE_URI },
+        migrationDir: path.resolve(dirname, 'migrations'),
+        push: false,
+      })
+    : sqliteAdapter({ client: { url: process.env.DATABASE_URI || 'file:./payload.db' } }),
+  // Images : stockées sur Vercel Blob en ligne (le disque de Vercel n'est pas permanent)
+  plugins: [
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      collections: { media: true },
+      token: process.env.BLOB_READ_WRITE_TOKEN || '',
+    }),
+  ],
   sharp,
 })
