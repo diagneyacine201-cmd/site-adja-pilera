@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivre ma réservation — Adja Pilera</title>
+<meta name="description" content="Consultez le statut de votre réservation avec votre référence et votre e-mail.">
+<meta name="theme-color" content="#2E1F2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="entete-simple">
+  <div class="wrap">
+    <a href="index.html" class="marque" data-nom-logo>Adja <span>Pilera</span></a>
+    <a href="index.html" class="retour">← Retour au site</a>
+  </div>
+</header>
+<main id="contenu" class="page">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Suivre ma réservation</h1>
+    <p class="muted">Saisissez la référence reçue par e-mail (format AP-AAAA-NNNN) et l'adresse e-mail utilisée lors de la réservation.</p>
+  </div>
+  <div class="resa-grille">
+    <form class="resa-panneau" id="form-suivi" novalidate style="flex:1 1 420px">
+      <label class="champ">Référence<input name="ref" type="text" required placeholder="AP-2026-0142" autocapitalize="characters"></label>
+      <label class="champ">E-mail<input name="email" type="email" autocomplete="email" required></label>
+      <button type="submit" class="btn btn-or" style="align-self:flex-start">Voir le statut</button>
+      <div id="resultat" aria-live="polite"></div>
+    </form>
+  </div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/commun.js"></script>
+<script>
+(function(){
+  var f=document.getElementById("form-suivi"),out=document.getElementById("resultat");
+  var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!f.ref.value.trim()||!f.email.value.trim()){out.innerHTML="<p class=\"erreur\">Merci de remplir les deux champs.</p>";return;}
+    var r=Resa.chercher(f.ref.value,f.email.value);
+    if(!r){out.innerHTML="<p class=\"muted\">Aucune réservation ne correspond à cette référence et cette adresse e-mail.</p>";return;}
+    var p=r.date.split("-"),h=String(Math.floor(r.heureMin/60)).padStart(2,"0")+":"+String(r.heureMin%60).padStart(2,"0");
+    out.innerHTML="<div style=\"display:flex;flex-direction:column;gap:10px;border-top:1px solid #EDE6DF;padding-top:20px\">"+
+      "<span class=\"statut"+(r.statut==="Confirmée"?" ok":"")+"\">"+esc(r.statut)+"</span>"+
+      "<p><strong>"+esc(r.prestation)+"</strong> · "+esc(r.boutiqueNom)+"</p>"+
+      "<p>"+Number(p[2])+" "+MOIS[Number(p[1])-1]+" "+p[0]+" à "+h+"</p>"+
+      "<p class=\"muted\">Réf. "+esc(r.reference)+"</p></div>";
+  });
+})();
+</script>
+</body>
+</html>

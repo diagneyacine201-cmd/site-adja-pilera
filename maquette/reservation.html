@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réserver une séance — Adja Pilera</title>
+<meta name="description" content="Choisissez votre prestation, votre boutique et votre créneau, puis réglez l'acompte en ligne par carte bancaire ou Wave.">
+<meta name="theme-color" content="#2E1F2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="entete-simple">
+  <div class="wrap">
+    <a href="index.html" class="marque" data-nom-logo>Adja <span>Pilera</span></a>
+    <a href="index.html" class="retour">← Retour au site</a>
+  </div>
+</header>
+
+<main id="contenu" class="page">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1>Réserver un soin</h1>
+    <p class="muted">Choisissez votre prestation, votre boutique et votre créneau, puis réglez l'acompte en ligne.</p>
+  </div>
+
+  <ol class="etapes" id="etapes" aria-label="Étapes de la réservation"></ol>
+
+  <div class="resa-grille">
+    <div class="resa-panneau" id="panneau" tabindex="-1"></div>
+
+    <aside class="recap" aria-labelledby="recap-titre">
+      <h2 id="recap-titre">Récapitulatif</h2>
+      <dl>
+        <div><dt>Prestation</dt><dd id="r-presta">—</dd></div>
+        <div><dt>Boutique</dt><dd id="r-shop">—</dd></div>
+        <div><dt>Date et heure</dt><dd id="r-date">—</dd></div>
+        <div><dt>Paiement</dt><dd id="r-pay">—</dd></div>
+      </dl>
+      <div class="total"><span>Total</span><strong id="r-prix">—</strong></div>
+      <p>Les créneaux déjà pris et les jours de fermeture ne sont jamais proposés.</p>
+    </aside>
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/reservation.js"></script>
+</body>
+</html>

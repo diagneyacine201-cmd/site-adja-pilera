@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité — Adja Pilera</title>
+<meta name="description" content="Données personnelles collectées, finalités, durée de conservation et vos droits.">
+<meta name="theme-color" content="#2E1F2B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="entete-simple">
+  <div class="wrap">
+    <a href="index.html" class="marque" data-nom-logo>Adja <span>Pilera</span></a>
+    <a href="index.html" class="retour">← Retour au site</a>
+  </div>
+</header>
+<main id="contenu" class="page">
+  <h1>Politique de confidentialité</h1>
+  <div class="texte-legal">
+    <p>Ce site respecte la loi sénégalaise n° 2008-12 du 25 janvier 2008 sur la protection des données à caractère personnel. Le traitement a été déclaré auprès de la Commission de protection des données personnelles (CDP) sous le numéro [à compléter].</p>
+    <h2>Données collectées</h2>
+    <ul>
+      <li><strong>Formulaire de contact</strong> : nom, prénom, e-mail, objet et message.</li>
+      <li><strong>Réservation</strong> : nom, prénom, téléphone, e-mail, prestation, boutique, date et heure, statut du paiement. Aucune information de santé n'est demandée.</li>
+      <li><strong>Mesure d'audience</strong> : uniquement si vous l'acceptez dans le bandeau cookies.</li>
+    </ul>
+    <h2>Paiement</h2>
+    <p>Le paiement se fait sur la page sécurisée du prestataire ([nom du prestataire]). Aucune donnée bancaire n'est enregistrée sur ce site.</p>
+    <h2>Finalités</h2>
+    <p>Répondre à vos demandes, gérer vos rendez-vous, vous envoyer la confirmation et le rappel de votre séance, tenir la comptabilité.</p>
+    <h2>Durée de conservation</h2>
+    <p>Messages : [12 mois]. Réservations et paiements : [durée légale comptable]. Statistiques : [13 mois maximum].</p>
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à <span data-email></span>. Vous pouvez aussi saisir la CDP.</p>
+    <h2>Cookies</h2>
+    <p>Vous pouvez changer d'avis à tout moment : <button type="button" class="btn btn-ligne btn-petit" id="reset-cookies">Modifier mon choix</button></p>
+  </div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/commun.js"></script>
+<script>document.getElementById("reset-cookies").addEventListener("click",function(){localStorage.removeItem("consentement-cookies");location.reload();});</script>
+</body>
+</html>
