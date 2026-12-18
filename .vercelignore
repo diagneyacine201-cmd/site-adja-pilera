@@ -1,0 +1,9 @@
+.env
+.env.local
+*.db
+*.db-journal
+media
+node_modules
+.next
+maquette
+tsconfig.tsbuildinfo
