@@ -1,9 +1,10 @@
+import { SITE_URL } from '@/lib/site'
 import 'server-only'
 import { getPayloadClient } from './payload'
 import { envoyerEmail } from './email'
 import { dateLisible } from './format'
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+const SITE = SITE_URL
 
 /**
  * Crée la demande de paiement chez le prestataire et renvoie l'adresse où envoyer la cliente.

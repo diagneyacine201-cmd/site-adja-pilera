@@ -1,3 +1,4 @@
+import { SITE_URL } from '@/lib/site'
 import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, Inter } from 'next/font/google'
 import React from 'react'
@@ -10,7 +11,7 @@ const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['500', '600', '7
 const sans = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-sans', display: 'swap' })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(SITE_URL),
   title: { default: 'Adja Pilera — Coaching bien-être & skin coaching à Dakar', template: '%s — Adja Pilera' },
   description: 'Coaching bien-être, skin coaching et personal branding à Dakar. Réservez et payez votre séance en ligne par carte bancaire ou Wave.',
   openGraph: { type: 'website', locale: 'fr_SN', siteName: 'Adja Pilera' },

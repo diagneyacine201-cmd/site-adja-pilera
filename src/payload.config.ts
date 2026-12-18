@@ -33,13 +33,13 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   // En local : SQLite (un simple fichier). En ligne : PostgreSQL (Neon), avec migrations.
-  db: (process.env.DATABASE_URI || '').startsWith('postgres')
+  db: ((process.env.DATABASE_URI || process.env.DATABASE_URL) || '').startsWith('postgres')
     ? postgresAdapter({
-        pool: { connectionString: process.env.DATABASE_URI },
+        pool: { connectionString: (process.env.DATABASE_URI || process.env.DATABASE_URL) },
         migrationDir: path.resolve(dirname, 'migrations'),
         push: false,
       })
-    : sqliteAdapter({ client: { url: process.env.DATABASE_URI || 'file:./payload.db' } }),
+    : sqliteAdapter({ client: { url: (process.env.DATABASE_URI || process.env.DATABASE_URL) || 'file:./payload.db' } }),
   // Images : stockées sur Vercel Blob en ligne (le disque de Vercel n'est pas permanent)
   plugins: [
     vercelBlobStorage({
