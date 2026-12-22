@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { actionSuivre } from '../actions'
 import { dateLisible } from '@/lib/format'
 
-type Resultat = Awaited<ReturnType<typeof actionSuivre>>
+type Resultat = Exclude<Awaited<ReturnType<typeof actionSuivre>>, { limite: true }>
 
 export function FormulaireSuivi() {
   const [res, setRes] = useState<Resultat | 'vide' | undefined>()
@@ -15,7 +15,9 @@ export function FormulaireSuivi() {
     const ref = String(f.get('ref') || ''), email = String(f.get('email') || '')
     if (!ref.trim() || !email.trim()) { setErreur('Merci de remplir les deux champs.'); return }
     setErreur('')
-    setRes((await actionSuivre(ref, email)) ?? 'vide')
+    const r = await actionSuivre(ref, email)
+    if (r && 'limite' in r) { setRes(undefined); setErreur('Trop de recherches en peu de temps. Merci de patienter quelques minutes.'); return }
+    setRes(r ?? 'vide')
   }
   return (
     <form method="post" className="resa-panneau" onSubmit={chercher} noValidate style={{ maxWidth: 560 }}>

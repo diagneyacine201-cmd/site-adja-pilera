@@ -1,21 +1,25 @@
 'use server'
 
 import { randomBytes } from 'crypto'
+import type { Where } from 'payload'
 import { creneauEncoreLibre, creneauxDisponibles, joursDuMois } from '@/lib/creneaux'
 import { envoyerEmail } from '@/lib/email'
 import { acompte } from '@/lib/format'
 import { demanderPaiement, marquerPayee } from '@/lib/paiement'
+import { MESSAGE_LIMITE, tropDeDemandes } from '@/lib/limite'
 import { getPayloadClient } from '@/lib/payload'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const propre = (s: unknown, max = 200) => String(s ?? '').trim().slice(0, max)
 
 export async function actionJours(prestation: string, boutique: string, annee: number, mois: number) {
+  if (await tropDeDemandes('calendrier', 120, 1)) return []
   return joursDuMois(prestation, boutique, annee, mois)
 }
 
 export async function actionCreneaux(prestation: string, boutique: string, date: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return []
+  if (await tropDeDemandes('calendrier', 120, 1)) return []
   return creneauxDisponibles(prestation, boutique, date)
 }
 
@@ -30,7 +34,19 @@ export async function actionReserver(d: Demande): Promise<{ ok: true; url: strin
   if (!d.conditions) return { ok: false, erreur: 'Merci d\'accepter les conditions de réservation.' }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date) || !/^\d{2}:\d{2}$/.test(d.heure)) return { ok: false, erreur: 'Créneau invalide.' }
 
+  if (await tropDeDemandes('reserver', 5, 10)) return { ok: false, erreur: MESSAGE_LIMITE }
+
   const payload = await getPayloadClient()
+
+  // Contre les robots qui bloquent des créneaux sans payer
+  const enAttente: Where = { and: [{ statut: { equals: 'attente' } }, { expireLe: { greater_than: new Date().toISOString() } }] }
+  const [memeCliente, totalAttente] = await Promise.all([
+    payload.count({ collection: 'reservations', where: { and: [enAttente, { or: [{ email: { equals: email } }, { telephone: { equals: telephone } }] }] } }),
+    payload.count({ collection: 'reservations', where: enAttente }),
+  ])
+  if (memeCliente.totalDocs >= 2) return { ok: false, erreur: 'Vous avez déjà une réservation en attente de paiement. Terminez-la ou patientez 15 minutes.' }
+  if (totalAttente.totalDocs >= 30) return { ok: false, erreur: 'Beaucoup de réservations sont en cours. Merci de réessayer dans quelques minutes.' }
+
   if (!(await creneauEncoreLibre(d.prestation, d.boutique, d.date, d.heure))) {
     return { ok: false, erreur: 'Ce créneau vient d\'être pris. Choisissez-en un autre.' }
   }
@@ -81,6 +97,7 @@ export async function actionReserver(d: Demande): Promise<{ ok: true; url: strin
 /** Mode test uniquement : simule la notification du prestataire */
 export async function actionSimulerPaiement(jeton: string, reussi: boolean) {
   if ((process.env.PAIEMENT_MODE || 'simulation') !== 'simulation') throw new Error('Simulation désactivée')
+  if (await tropDeDemandes('simulation', 5, 10)) throw new Error(MESSAGE_LIMITE)
   const payload = await getPayloadClient()
   const { docs } = await payload.find({ collection: 'reservations', depth: 0, limit: 1, where: { jeton: { equals: propre(jeton, 60) } } })
   if (!docs[0]) throw new Error('Réservation introuvable')
@@ -94,6 +111,7 @@ const LIBELLES: Record<string, string> = {
 export async function actionSuivre(reference: string, email: string) {
   const ref = propre(reference, 20).toUpperCase(), mail = propre(email, 120).toLowerCase()
   if (!ref || !mail) return null
+  if (await tropDeDemandes('suivre', 10, 10)) return { limite: true as const }
   const payload = await getPayloadClient()
   const { docs } = await payload.find({
     collection: 'reservations', depth: 1, limit: 1,
@@ -118,7 +136,11 @@ export async function actionContact(f: { nom: string; prenom: string; email: str
   if (!nom || !prenom || !objet || !message) return { ok: false, erreur: 'Merci de remplir tous les champs.' }
   if (!EMAIL.test(email)) return { ok: false, erreur: 'L\'adresse e-mail ne semble pas valide.' }
   if (!f.consentement) return { ok: false, erreur: 'Merci de cocher la case de consentement.' }
+  if (await tropDeDemandes('contact', 3, 10)) return { ok: false, erreur: MESSAGE_LIMITE }
   const payload = await getPayloadClient()
+  const uneHeure = new Date(Date.now() - 3600000).toISOString()
+  const { totalDocs: recents } = await payload.count({ collection: 'messages', where: { and: [{ email: { equals: email } }, { createdAt: { greater_than: uneHeure } }] } })
+  if (recents >= 3) return { ok: false, erreur: MESSAGE_LIMITE }
   await payload.create({ collection: 'messages', data: { nom, prenom, email, objet, message } })
   const reglages = await payload.findGlobal({ slug: 'reglages' })
   await envoyerEmail({ a: email, sujet: 'Nous avons bien reçu votre message', texte: `Bonjour ${prenom},\n\nMerci pour votre message « ${objet} ». Nous vous répondons rapidement.\n\n${reglages.prenom} ${reglages.nomFamille}` })

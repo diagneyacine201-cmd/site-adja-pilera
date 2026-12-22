@@ -16,11 +16,22 @@ import { Prestations } from './collections/Prestations'
 import { Reservations } from './collections/Reservations'
 import { Users } from './collections/Users'
 import { Reglages } from './globals/Reglages'
+import { SITE_URL } from './lib/site'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+// Seuls ces sites peuvent agir sur l'administration avec la session de l'utilisatrice (protection CSRF)
+const originesAutorisees = [
+  SITE_URL,
+  process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`,
+  process.env.VERCEL_BRANCH_URL && `https://${process.env.VERCEL_BRANCH_URL}`,
+  !process.env.VERCEL && 'http://localhost:3000',
+].filter((o): o is string => Boolean(o))
+
 export default buildConfig({
+  csrf: originesAutorisees,
+  cors: originesAutorisees,
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
