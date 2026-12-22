@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { jsonPourScript } from '@/lib/jsonld'
 import { Entete } from '@/components/Entete'
 import { FormulaireContact } from '@/components/FormulaireContact'
 import { Pied } from '@/components/Pied'
@@ -49,7 +50,7 @@ export default async function Accueil() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonPourScript(jsonLd) }} />
       <Entete prenom={r.prenom} nom={r.nomFamille} />
       <main id="contenu">
         {/* Accueil */}
