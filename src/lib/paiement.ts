@@ -63,8 +63,8 @@ export async function marquerPayee(reference: string, transaction: string) {
   const presta = typeof maj.prestation === 'object' ? maj.prestation.nom : ''
   const boutique = typeof maj.boutique === 'object' ? maj.boutique : null
   const reglages = await payload.findGlobal({ slug: 'reglages' })
-  const texte = `Bonjour ${maj.prenom},\n\nVotre réservation ${maj.reference} est confirmée :\n${presta}, le ${dateLisible(maj.date)} à ${maj.heure}\nBoutique ${boutique?.nom ?? ''} — ${boutique?.adresse ?? ''}\n\n${reglages.conditionsAnnulation ?? ''}\n\nÀ bientôt,\n${reglages.prenom} ${reglages.nomFamille}`
-  await envoyerEmail({ a: maj.email, sujet: `Réservation confirmée — ${maj.reference}`, texte })
-  if (reglages.email) await envoyerEmail({ a: reglages.email, sujet: `Nouvelle réservation ${maj.reference}`, texte: `${maj.prenom} ${maj.nom} (${maj.telephone}, ${maj.email})\n${presta} — ${dateLisible(maj.date)} ${maj.heure} — ${boutique?.nom ?? ''}` })
+  const texte = `Bonjour ${maj.prenom},\n\nVotre réservation ${maj.reference} est confirmée :\n${presta}, le ${dateLisible(maj.date)} à ${maj.heure}\nBoutique ${boutique?.nom ?? ''} — ${boutique?.adresse ?? ''}\n\nSuivre votre réservation : ${SITE}/ma-reservation (référence ${maj.reference} et votre e-mail)\n\n${reglages.conditionsAnnulation ?? ''}\n\nÀ bientôt,\n${reglages.prenom} ${reglages.nomFamille}`
+  await envoyerEmail({ a: maj.email, sujet: `Réservation confirmée — ${maj.reference}`, texte, repondreA: reglages.email || undefined })
+  if (reglages.email) await envoyerEmail({ a: reglages.email, sujet: `Nouvelle réservation ${maj.reference}`, repondreA: maj.email, texte: `${maj.prenom} ${maj.nom} (${maj.telephone}, ${maj.email})\n${presta} — ${dateLisible(maj.date)} ${maj.heure} — ${boutique?.nom ?? ''}` })
   return maj
 }

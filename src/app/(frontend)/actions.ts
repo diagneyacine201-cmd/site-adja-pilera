@@ -143,7 +143,7 @@ export async function actionContact(f: { nom: string; prenom: string; email: str
   if (recents >= 3) return { ok: false, erreur: MESSAGE_LIMITE }
   await payload.create({ collection: 'messages', data: { nom, prenom, email, objet, message } })
   const reglages = await payload.findGlobal({ slug: 'reglages' })
-  await envoyerEmail({ a: email, sujet: 'Nous avons bien reçu votre message', texte: `Bonjour ${prenom},\n\nMerci pour votre message « ${objet} ». Nous vous répondons rapidement.\n\n${reglages.prenom} ${reglages.nomFamille}` })
-  if (reglages.email) await envoyerEmail({ a: reglages.email, sujet: `Nouveau message : ${objet}`, texte: `${prenom} ${nom} <${email}>\n\n${message}` })
+  await envoyerEmail({ a: email, sujet: 'Nous avons bien reçu votre message', repondreA: reglages.email || undefined, texte: `Bonjour ${prenom},\n\nMerci pour votre message « ${objet} ». Nous l’avons bien reçu et nous vous répondons rapidement.\n\nÀ très bientôt,\n${reglages.prenom} ${reglages.nomFamille}` })
+  if (reglages.email) await envoyerEmail({ a: reglages.email, sujet: `Nouveau message : ${objet}`, repondreA: email, texte: `${prenom} ${nom} <${email}>\n\n${message}` })
   return { ok: true }
 }

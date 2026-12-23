@@ -16,6 +16,7 @@ import { Prestations } from './collections/Prestations'
 import { Reservations } from './collections/Reservations'
 import { Users } from './collections/Users'
 import { Reglages } from './globals/Reglages'
+import { adaptateurBrevo } from './lib/brevo'
 import { SITE_URL } from './lib/site'
 
 const filename = fileURLToPath(import.meta.url)
@@ -65,5 +66,7 @@ export default buildConfig({
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
     }),
   ],
+  // E-mails de l'administration (mot de passe oublié…) envoyés par Brevo
+  email: adaptateurBrevo,
   sharp,
 })
