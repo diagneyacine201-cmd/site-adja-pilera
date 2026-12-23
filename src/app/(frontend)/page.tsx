@@ -13,6 +13,12 @@ export const revalidate = 60 // les changements faits dans l'administration appa
 const Lecture = ({ taille }: { taille: number }) => (
   <span className="lecture"><svg width={taille} height={taille} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
 )
+// Utilisées tant que les étapes n'ont pas été remplies dans l'administration
+const ETAPES_DEFAUT = [
+  { titre: 'Choisir la prestation', texte: 'Coaching bien-être, skin coaching ou soin signature.' },
+  { titre: 'Choisir le créneau', texte: 'Dans la boutique de votre choix, selon les disponibilités de Madame Touré.' },
+  { titre: 'Payer directement', texte: 'Par carte bancaire ou Wave, puis confirmation par e-mail.' },
+]
 const NouvelOnglet = () => <span className="sr-only"> (nouvel onglet)</span>
 
 export default async function Accueil() {
@@ -75,7 +81,7 @@ export default async function Accueil() {
         <section id="prestations" className="wrap">
           <div className="centre">
             <h2 className="h2">Prestations &amp; tarifs</h2>
-            <p className="muted">Paiement en ligne à la réservation, par carte bancaire ou Wave.</p>
+            <p className="muted">{r.textePrestations}</p>
           </div>
           <div className="defileur">
             <div className="rail">
@@ -86,8 +92,8 @@ export default async function Accueil() {
           <a className="heritage" href={r.heritageUrl || '#'} target="_blank" rel="noopener">
             <span className="col">
               <span className="surtitre">Collection signature</span>
-              <span className="titre">L&apos;Héritage PILERA</span>
-              <span className="petit">Les soins signature à découvrir chez Nature Beauty Spa</span>
+              <span className="titre">{r.heritageTitre}</span>
+              <span className="petit">{r.heritageTexte}</span>
             </span>
             <span className="btn btn-or">Voir les soins ↗<NouvelOnglet /></span>
           </a>
@@ -172,7 +178,7 @@ export default async function Accueil() {
         {/* Témoignages */}
         <section id="temoignages" aria-label="Témoignages">
           <div className="wrap section">
-            <h2 className="h2">Elles témoignent</h2>
+            <h2 className="h2">{r.titreTemoignages}</h2>
             <Temoignages items={temoignages.docs.map((t) => ({ texte: t.texte, auteur: t.auteur }))} />
           </div>
         </section>
@@ -219,12 +225,12 @@ export default async function Accueil() {
         <section id="reserver" className="wrap section">
           <div className="centre" style={{ marginBottom: 48 }}>
             <h2 className="h2">Réserver en 3 étapes</h2>
-            <p className="muted">Les dates indisponibles sont bloquées automatiquement. Aucun paiement après la séance.</p>
+            <p className="muted">{r.texteReserver}</p>
           </div>
           <div className="grille-3">
-            <div className="etape"><span className="etape-num">01</span><h3>Choisir la prestation</h3><p>Coaching bien-être, skin coaching ou soin signature.</p></div>
-            <div className="etape"><span className="etape-num">02</span><h3>Choisir le créneau</h3><p>Dans la boutique de votre choix, selon les disponibilités de Madame Touré.</p></div>
-            <div className="etape"><span className="etape-num">03</span><h3>Payer directement</h3><p>Par carte bancaire ou Wave, puis confirmation par e-mail.</p></div>
+            {(r.etapes?.length ? r.etapes : ETAPES_DEFAUT).map((e, i) => (
+              <div className="etape" key={i}><span className="etape-num">{String(i + 1).padStart(2, '0')}</span><h3>{e.titre}</h3><p>{e.texte}</p></div>
+            ))}
           </div>
           <div className="boutons" style={{ marginTop: 48 }}>
             <Link href="/reservation" className="btn btn-or">Réserver maintenant</Link>
@@ -237,7 +243,7 @@ export default async function Accueil() {
           <div className="wrap section contact-grille">
             <div className="contact-infos">
               <h2 className="h2">Me contacter</h2>
-              <p>Une question, une demande particulière ? Remplissez le formulaire : votre message arrive directement sur l&apos;e-mail professionnel de Madame Touré.</p>
+              <p>{r.texteContact}</p>
               <dl className="coord">
                 <div><dt>E-mail professionnel</dt><dd>{r.email}</dd></div>
                 <div><dt>Téléphone</dt><dd>{r.telephone}</dd></div>

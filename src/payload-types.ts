@@ -203,16 +203,24 @@ export interface Boutique {
   telephone?: string | null;
   lienCarte?: string | null;
   photo?: (number | null) | Media;
+  /**
+   * 0 s’affiche en premier.
+   */
   ordre?: number | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
+ * Toutes les photos du site. Formats acceptés : JPG, PNG, WebP. Elles sont automatiquement allégées pour un chargement rapide.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
+  /**
+   * Une courte phrase qui décrit la photo (ex. : « Madame Touré dans sa boutique de Sicap »). Elle est lue aux personnes malvoyantes et aide Google.
+   */
   alt: string;
   updatedAt: string;
   createdAt: string;
@@ -713,18 +721,29 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Tout ce qui s’affiche sur la page d’accueil. Pensez à cliquer sur « Enregistrer » en haut à droite.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "reglages".
  */
 export interface Reglage {
   id: number;
+  /**
+   * Idéalement une photo verticale de Madame Touré, sur fond uni ou détourée.
+   */
+  photoAccueil?: (number | null) | Media;
   prenom: string;
   nomFamille: string;
+  /**
+   * Ex. : Skin Expert
+   */
   titrePro?: string | null;
   ville?: string | null;
   accroche?: string | null;
-  photoAccueil?: (number | null) | Media;
   titreApropos?: string | null;
+  /**
+   * Photo affichée à côté de la biographie.
+   */
   portrait?: (number | null) | Media;
   biographie?:
     | {
@@ -738,6 +757,19 @@ export interface Reglage {
         id?: string | null;
       }[]
     | null;
+  textePrestations?: string | null;
+  heritageTitre?: string | null;
+  heritageTexte?: string | null;
+  titreTemoignages?: string | null;
+  texteReserver?: string | null;
+  etapes?:
+    | {
+        titre: string;
+        texte: string;
+        id?: string | null;
+      }[]
+    | null;
+  texteContact?: string | null;
   expertises?:
     | {
         titre: string;
@@ -750,6 +782,9 @@ export interface Reglage {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Uniquement avec l’autorisation écrite des marques concernées.
+   */
   logosReferences?:
     | {
         logo: number | Media;
@@ -757,8 +792,14 @@ export interface Reglage {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Reçoit les messages et les nouvelles réservations.
+   */
   email?: string | null;
   telephone?: string | null;
+  /**
+   * Format international sans + ni espaces : 221771234567
+   */
   whatsapp?: string | null;
   instagram?: string | null;
   youtube?: string | null;
@@ -779,12 +820,12 @@ export interface Reglage {
  * via the `definition` "reglages_select".
  */
 export interface ReglagesSelect<T extends boolean = true> {
+  photoAccueil?: T;
   prenom?: T;
   nomFamille?: T;
   titrePro?: T;
   ville?: T;
   accroche?: T;
-  photoAccueil?: T;
   titreApropos?: T;
   portrait?: T;
   biographie?:
@@ -799,6 +840,19 @@ export interface ReglagesSelect<T extends boolean = true> {
         intitule?: T;
         id?: T;
       };
+  textePrestations?: T;
+  heritageTitre?: T;
+  heritageTexte?: T;
+  titreTemoignages?: T;
+  texteReserver?: T;
+  etapes?:
+    | T
+    | {
+        titre?: T;
+        texte?: T;
+        id?: T;
+      };
+  texteContact?: T;
   expertises?:
     | T
     | {

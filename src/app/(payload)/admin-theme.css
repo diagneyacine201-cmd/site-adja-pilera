@@ -1,0 +1,61 @@
+/* Administration aux couleurs du site : sable, prune et or (au lieu du noir) */
+html[data-theme='light'] {
+  --color-base-0: #ffffff;
+  --color-base-50: #fbf8f5;
+  --color-base-100: #f6f1ec;
+  --color-base-150: #efe7df;
+  --color-base-200: #e8ded5;
+  --color-base-250: #ded2c7;
+  --color-base-300: #d2c4b8;
+  --color-base-350: #c3b3a7;
+  --color-base-400: #b09f95;
+  --color-base-450: #9c8a82;
+  --color-base-500: #87766f;
+  --color-base-550: #7a6369;
+  --color-base-600: #6e5262;
+  --color-base-650: #67465d;
+  --color-base-700: #5e3a55;
+  --color-base-750: #4f3148;
+  --color-base-800: #5e3a55;
+  --color-base-850: #43293d;
+  --color-base-900: #2e1f2b;
+  --color-base-950: #241823;
+  --color-base-1000: #1a1118;
+
+  --theme-bg: #fbf8f5;
+  --theme-input-bg: #ffffff;
+  --theme-text: #221a20;
+  --font-body: var(--police-sans), system-ui, sans-serif;
+}
+
+html[data-theme='light'] .nav,
+html[data-theme='light'] .app-header {
+  background: #f6f1ec;
+}
+
+/* Titres en Cormorant, comme le site */
+html[data-theme='light'] h1,
+html[data-theme='light'] .render-title,
+html[data-theme='light'] .doc-header__title {
+  font-family: var(--police-serif), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Bouton principal : prune, survol or */
+html[data-theme='light'] .btn--style-primary {
+  background-color: #5e3a55;
+  color: #ffffff;
+}
+html[data-theme='light'] .btn--style-primary:hover,
+html[data-theme='light'] .btn--style-primary:focus-visible {
+  background-color: #a88654;
+}
+
+/* Liens et éléments actifs en or foncé */
+html[data-theme='light'] .nav__link.active,
+html[data-theme='light'] .nav__link:hover { color: #a88654; }
+html[data-theme='light'] .tabs-field__tab-button--active { border-color: #c9a97a; }
+
+/* Aperçus d'images plus grands et arrondis */
+html[data-theme='light'] .thumbnail img { border-radius: 6px; }

@@ -36,6 +36,12 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' — Administration Adja Pilera' },
+    // Thème clair aux couleurs du site (voir app/(payload)/admin-theme.css)
+    theme: 'light',
+    components: {
+      graphics: { Logo: '/components/admin/Marque#Logo', Icon: '/components/admin/Marque#Icone' },
+      beforeDashboard: ['/components/admin/Bienvenue#Bienvenue'],
+    },
   },
   i18n: { supportedLanguages: { fr }, fallbackLanguage: 'fr' },
   collections: [Reservations, Prestations, Boutiques, Indisponibilites, Messages, Temoignages, Episodes, Actualites, Media, Users],

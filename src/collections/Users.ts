@@ -4,7 +4,7 @@ import { admin, connecte } from './acces'
 export const Users: CollectionConfig = {
   slug: 'users',
   labels: { singular: 'Utilisateur', plural: 'Utilisateurs' },
-  admin: { useAsTitle: 'email', group: 'Réglages' },
+  admin: { useAsTitle: 'email', group: 'Administration' },
   auth: { maxLoginAttempts: 5, lockTime: 15 * 60 * 1000 },
   access: { read: connecte, create: admin, update: connecte, delete: admin },
   hooks: {
