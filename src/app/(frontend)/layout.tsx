@@ -13,7 +13,7 @@ const sans = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: 'Adja Pilera — Coaching bien-être & skin coaching à Dakar', template: '%s — Adja Pilera' },
-  description: 'Coaching bien-être, skin coaching et personal branding à Dakar. Réservez et payez votre séance en ligne par carte bancaire ou Wave.',
+  description: 'Coaching bien-être et skin coaching à Dakar. Réservez et payez votre séance en ligne par carte bancaire ou Wave.',
   openGraph: { type: 'website', locale: 'fr_SN', siteName: 'Adja Pilera' },
   robots: process.env.INDEXER_SITE === 'oui' ? undefined : { index: false, follow: false },
 }

@@ -20,7 +20,7 @@ export const Reglages: GlobalConfig = {
           { name: 'titrePro', type: 'text', label: 'Titre professionnel', defaultValue: '[Titre professionnel]', ...aide('Ex. : Skin Expert') },
           { name: 'ville', type: 'text', label: 'Ville', defaultValue: 'Dakar' },
         ] },
-        { name: 'accroche', type: 'text', label: 'Phrase d’accroche', defaultValue: 'Coaching bien-être, skin coaching & personal branding' },
+        { name: 'accroche', type: 'text', label: 'Phrase d’accroche', defaultValue: 'Coaching bien-être & skin coaching' },
       ] },
       { label: 'À propos', fields: [
         { name: 'titreApropos', type: 'text', label: 'Titre de la section', defaultValue: "Révéler la femme que vous êtes, de l'intérieur à l'image" },

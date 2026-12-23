@@ -26,7 +26,6 @@ await payload.updateGlobal({
     expertises: [
       { titre: 'Coaching bien-être', themes: [{ libelle: '[Thème 1]' }, { libelle: '[Thème 2]' }, { libelle: '[Thème 3]' }] },
       { titre: 'Skin coaching', themes: [{ libelle: 'Diagnostic de peau' }, { libelle: 'Routine sur mesure' }, { libelle: 'Suivi' }] },
-      { titre: 'Personal branding', themes: [{ libelle: 'Prises de parole' }, { libelle: 'Interventions' }, { libelle: '[Réalisation]' }] },
     ],
   },
 })
