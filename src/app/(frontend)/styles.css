@@ -104,6 +104,8 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; }
 #apropos .h2 { text-align: center; max-width: 1000px; align-self: center; }
 .apropos-grille { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
 .apropos-photo { flex: 1 1 460px; aspect-ratio: 16 / 11; border-radius: 16px; }
+/* Portrait À propos : cadré plus haut pour que le foulard ne soit pas coupé */
+.apropos-photo img { object-position: center 10%; }
 .apropos-texte { flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px; font-size: 18px; line-height: 1.65; color: #3F383D; }
 .puces { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
 .puces li { border: 1px solid var(--sable-2); border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--texte); }
