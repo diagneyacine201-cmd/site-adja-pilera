@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { jsonPourScript } from '@/lib/jsonld'
 import { Entete } from '@/components/Entete'
 import { FormulaireContact } from '@/components/FormulaireContact'
+import { BoucleAccueil } from '@/components/BoucleAccueil'
 import { Pied } from '@/components/Pied'
 import { Temoignages } from '@/components/Temoignages'
 import { altImage, getReglages, urlImage } from '@/lib/donnees'
@@ -255,6 +256,7 @@ export default async function Accueil() {
         </section>
       </main>
       <Pied nom={nom} heritageUrl={r.heritageUrl || '#'} />
+      <BoucleAccueil />
     </>
   )
 }
